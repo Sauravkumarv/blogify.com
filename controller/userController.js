@@ -14,10 +14,13 @@ return res.redirect('/signup')
 
 const signUpcontroller=async(req,res)=>{
   const {email,password}=req.body;
-
- const user=await User.matchPassword(email,password)
- console.log("User",user)
-res.redirect('/')
+try {
+  
+ const token=await User.matchPasswordAndGenerateToken(email,password)
+ return res.cookie('token',token).redirect('/')
+} catch (error) {
+  return res.render('signup',{error:"Incorrect email or password"})
+}
 
 }
 
