@@ -2,33 +2,59 @@
 <html lang="en">
   <head>
     <%-include('partials/head') %>
-<title>Add Blog</title>
+    <title>Add Blog</title>
   </head>
-<body>
+<body class="bg-light">
   <%- include('partials/navbar') %>
 
- <form class="container" style="margin-top: 10px;" action="/addblog" method="post" enctype="multipart/form-data">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-primary text-white text-center py-3">
+            <h3 class="mb-0">
+              <i class="fas fa-pen-fancy me-2"></i>Create New Blog Post
+            </h3>
+          </div>
+          <div class="card-body p-4">
+            <form action="/addblog" method="post" enctype="multipart/form-data">
+              
+              <div class="mb-4">
+                <label for="formFile" class="form-label fw-semibold">
+                  <i class="fas fa-image me-2 text-primary"></i>Cover Image
+                </label>
+                <input class="form-control form-control-lg" type="file" name="coverImageURL" id="formFile" accept="image/*">
+                <div class="form-text">Choose an eye-catching cover image for your blog post</div>
+              </div>
 
-  <div class="mb-3">
-    <label for="formFile" class="form-label">Cover Image</label>
-    <input class="form-control" type="file" name="coverImageURL" id="formFile">
+              <div class="mb-4">
+                <label for="title" class="form-label fw-semibold">
+                  <i class="fas fa-heading me-2 text-primary"></i>Title
+                </label>
+                <input type="text" class="form-control form-control-lg" id="title" name="title" placeholder="Enter an engaging title for your blog post" required>
+              </div>
+
+              <div class="mb-4">
+                <label for="body" class="form-label fw-semibold">
+                  <i class="fas fa-align-left me-2 text-primary"></i>Content
+                </label>
+                <textarea class="form-control" name="body" id="body" rows="8" placeholder="Write your blog content here..." required></textarea>
+                <div class="form-text">Share your thoughts, ideas, and stories</div>
+              </div>  
+              
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-paper-plane me-2"></i>Publish Blog Post
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="mb-3">
-    <label for="title" class="form-label">Title</label>
-  <input type="text" class="form-control" id="exampleFormControlInput1" name="title">
-  </div>
-
-  <div class="mb-3">
-    <label for="body" class="form-label">Body</label>
-    <textarea class="form-control" name="body"  id="exampleFormControlTextarea1" rows="3"></textarea>
-  </div>  
-  <button type="submit" class="btn btn-primary">Submit</button>
-
- </form>
-
-
-  
   <%- include('partials/script') %>
 </body>
 </html>

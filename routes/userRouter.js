@@ -24,8 +24,8 @@ router.get('/logout',(req,res)=>{
   res.clearCookie("token").redirect('/')
 })
 
-router.post("/signin", signIncontroller);
+router.post("/signin",signUpcontroller );
 
-router.post('/signup',signUpcontroller)
+router.post('/signup',signIncontroller)
 
 module.exports = router;

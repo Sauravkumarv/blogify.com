@@ -22,10 +22,16 @@ blogrouter.get("/addblog", (req, res) => {
 });
 
 blogrouter.get('/:id',async(req,res)=>{
+
+  if (req.params.id === "favicon.ico") {
+    return res.status(204).end(); // no content
+  }
+
 const blog=await Blog.findById(req.params.id).populate("createdBy")
 
 const comment=await Comment.find({blogId:req.params.id}).populate('createdBy')
 
+console.log("Logged in user:", req.user);
 return res.render('blog',{
   user:req.user,
   blog,
@@ -33,8 +39,7 @@ return res.render('blog',{
 })
 })
 
-blogrouter.post('/:id',async(req,res)=>{
-
+blogrouter.post('/comment/:id',async(req,res)=>{
   const comment=await Comment.create({
     content:req.body.content,
     blogId:req.params.id,
@@ -42,7 +47,6 @@ blogrouter.post('/:id',async(req,res)=>{
 
 
   })
-
   return res.redirect(`/${req.params.id}`)
 
 

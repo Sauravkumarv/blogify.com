@@ -1,6 +1,6 @@
 const User=require('../model/user')
 
-const signIncontroller=async(req,res)=>{
+const signUpcontroller =async(req,res)=>{
 const {username,email,password}=req.body;
 
 const newUser=await User.create({
@@ -12,11 +12,12 @@ return res.redirect('/signup')
 }
 
 
-const signUpcontroller=async(req,res)=>{
+const signIncontroller =async(req,res)=>{
   const {email,password}=req.body;
 try {
   
  const token=await User.matchPasswordAndGenerateToken(email,password)
+
  return res.cookie('token',token).redirect('/')
 } catch (error) {
   return res.render('signup',{error:"Incorrect email or password"})

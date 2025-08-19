@@ -11,6 +11,7 @@ const payload={
   email:user.email,
   profileImageURL:user.profileImageURL,
   role:user.role,
+  username:user.username,
 }
 
 const token=jwt.sign(payload,secret)
